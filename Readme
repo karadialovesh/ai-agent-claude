@@ -1,0 +1,237 @@
+# AI Agent using Claude and FastAPI
+
+A simple AI Agent built with:
+    -FastAPI
+    -Anthropic Claude API
+    -Custom Tools
+    -AWS Deployable Architecture
+
+## Features
+
+Claude-powered chat
+Time Tool
+Calculator Tool
+FastAPI REST API
+Health Check Endpoint
+AWS EC2 Ready
+
+---
+
+## Project Structure
+
+```text
+ai-agent/
+│
+├── main.py
+├── agent.py
+├── claude_client.py
+├── tool_registry.py
+│
+├── tools/
+│   ├── time_tool.py
+│   └── math_tool.py
+│
+├── .env
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## Installation
+
+### Clone Project
+
+```bash
+git clone <repository-url>
+cd ai-agent
+```
+
+### Create Virtual Environment
+
+Windows:
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+Linux / Mac:
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Environment Variables
+
+Create a `.env` file:
+
+```env
+ANTHROPIC_API_KEY=your_api_key_here
+```
+
+---
+
+## Run Application
+
+```bash
+uvicorn main:app --reload
+```
+
+Application URL:
+
+```text
+http://127.0.0.1:8000
+```
+
+Swagger Documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+---
+
+## API Endpoints
+
+### Health Check
+
+GET
+
+```http
+/
+```
+
+Response:
+
+```json
+{
+  "status": "running"
+}
+```
+
+---
+
+### Chat Endpoint
+
+POST
+
+```http
+/chat
+```
+
+Request:
+
+```json
+{
+  "message": "Hello"
+}
+```
+
+Response:
+
+```json
+{
+  "success": true,
+  "response": "Hello! How can I help you?"
+}
+```
+
+---
+
+## Available Tools
+
+### Time Tool
+
+Request:
+
+```json
+{
+  "message": "time"
+}
+```
+
+Example Response:
+
+```json
+{
+  "success": true,
+  "response": "18-06-2026 12:30:45"
+}
+```
+
+---
+
+### Calculator Tool
+
+Request:
+
+```json
+{
+  "message": "calc:25*4"
+}
+```
+
+Response:
+
+```json
+{
+  "success": true,
+  "response": "100"
+}
+```
+
+---
+
+## AWS Deployment
+
+### Start Server
+
+```bash
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
+### Production
+
+Use Gunicorn:
+
+```bash
+gunicorn \
+-k uvicorn.workers.UvicornWorker \
+main:app \
+-b 0.0.0.0:8000
+```
+
+Recommended AWS Services:
+
+* Amazon EC2
+* Nginx
+* AWS Certificate Manager
+* Route 53
+
+---
+
+## Future Improvements
+
+* Docker Support
+* PostgreSQL Chat Storage
+* User Authentication
+* Redis Cache
+* AWS ECS Deployment
+* Tool Calling Framework
+* RAG Integration
+
+---
+
+## License
+
+MIT License
